@@ -12,7 +12,7 @@ end
 
 M.open = function()
   state.volt_set = true
-  state.sidebuf = state.sidebuf or api.nvim_create_buf(false, true)
+--  state.sidebuf = state.sidebuf or api.nvim_create_buf(false, true)
   state.barbuf = state.barbuf or api.nvim_create_buf(false, true)
   state.prev_win_focussed = api.nvim_get_current_win()
 
@@ -28,7 +28,7 @@ M.open = function()
   state.h = math.floor(vim.o.lines * (conf.size.h / 100))
   state.w = math.floor(vim.o.columns * (conf.size.w / 100))
 
-  local sidebar_w = 20
+  local sidebar_w = 00
 
   if conf.position then 
      conf.position = type(conf.position) == 'table' and conf.position or conf.position()
@@ -48,7 +48,7 @@ M.open = function()
     zindex = 100,
   }
 
-  state.sidewin = api.nvim_open_win(state.sidebuf, true, sidebar_win_opts)
+--  state.sidewin = api.nvim_open_win(state.sidebuf, true, sidebar_win_opts)
 
   local colored_border = {
     { " ", "exdarkborder" },
@@ -64,24 +64,26 @@ M.open = function()
   state.term_win_opts = {
     row = 2,
     col = sidebar_w + (bordered and 2 or 1),
-    win = state.sidewin,
+--    win = state.sidewin,
     width = state.w - sidebar_w,
     height = state.h - 3,
-    relative = "win",
+    --relative = "win",
+    relative = "editor",
     style = "minimal",
     border = bordered and "single" or colored_border,
     zindex = 100,
   }
 
-  api.nvim_win_set_hl_ns(state.sidewin, state.ns)
+--  api.nvim_win_set_hl_ns(state.sidewin, state.ns)
 
   local bar_win_opts = {
     row = -1,
     col = sidebar_w + (bordered and 2 or 1),
-    win = state.sidewin,
+--    win = state.sidewin,
     width = state.w - sidebar_w,
     height = 1,
-    relative = "win",
+    --relative = "win",
+    relative = "editor",
     style = "minimal",
     border = "single",
     zindex = 100,
@@ -99,14 +101,14 @@ M.open = function()
   api.nvim_set_hl(state.ns, "Normal", { link = bordered and "normal" or "exblack2bg" })
 
   volt.gen_data {
-    { buf = state.sidebuf, ns = state.ns, layout = layout.sidebar, xpad = 1 },
+--    { buf = state.sidebuf, ns = state.ns, layout = layout.sidebar, xpad = 1 },
     { buf = state.barbuf, ns = state.ns, layout = layout.bar, xpad = 1 },
   }
 
-  api.nvim_set_option_value("modifiable", true, { buf = state.sidebuf })
+--  api.nvim_set_option_value("modifiable", true, { buf = state.sidebuf })
   api.nvim_set_option_value("modifiable", true, { buf = state.barbuf })
 
-  volt.run(state.sidebuf, { h = sidebar_win_opts.height, w = sidebar_win_opts.width })
+--  volt.run(state.sidebuf, { h = sidebar_win_opts.height, w = sidebar_win_opts.width })
   volt.run(state.barbuf, { h = 1, w = bar_win_opts.width })
 
   state.win = api.nvim_open_win(state.buf, true, state.term_win_opts)
@@ -128,7 +130,7 @@ M.open = function()
     end)
   )
 
-  vim.bo[state.sidebuf].ft = "FloatermSidebar"
+--  vim.bo[state.sidebuf].ft = "FloatermSidebar"
 
   api.nvim_create_autocmd("WinClosed", {
     group = api.nvim_create_augroup("FloatermAu", { clear = true }),
@@ -146,7 +148,7 @@ M.toggle = function()
   if state.volt_set then
     api.nvim_win_close(state.win, false)
     api.nvim_win_close(state.barwin, false)
-    api.nvim_win_close(state.sidewin, false)
+--    api.nvim_win_close(state.sidewin, false)
     utils.close_timers()
     state.volt_set = false
     api.nvim_set_current_win(state.prev_win_focussed)

@@ -28,7 +28,7 @@ M.items = function()
         utils.switch_buf(v.buf)
       end,
     }
-    local line = { { label, hl, actions }, { "_pad_" }, { num_icons[i] or tostring(i), hl } }
+    local line = { { label, hl, actions }, { "_pad_" }, { tostring(i), hl } }
     table.insert(lines, voltui.hpad(line, 18))
   end
 
@@ -47,9 +47,10 @@ end
 
 M.bar = function()
   local w = state.w - 20 - 2
+  local bar_width = math.floor(vim.o.columns * ((state.config.size.w - 20) / 100))
 
   local active_term = utils.get_term_by_key(state.buf)[2]
-  local active_label = "  " .. active_term.name
+  local active_label = " :" .. active_term.name
 
   local bytes = vim.api.nvim_buf_get_offset(state.buf, vim.api.nvim_buf_line_count(state.buf)) - 1
 
@@ -59,9 +60,26 @@ M.bar = function()
     { string.format("   %.1f MB ", bytes / (1024 * 1024)), "exgreen" },
     { "   " .. active_term.time, "exred" },
   }
-  return {
-    voltui.hpad(line, w),
-  }
+--  return {
+--    voltui.hpad(line, w),
+--  }
+  local text_len = 0
+  local line = {}
+  for i, v in ipairs(state.terminals) do
+    if v.buf == state.buf then
+      hl_color = "exgreen"
+    else
+      hl_color = "comment"
+    end
+    name = { v.name .. "[" .. tostring(i) .. "]", hl_color }
+    text_len = text_len + #name[1]
+    table.insert(line, name)
+    if i ~= #state.terminals then
+      table.insert(line, { "|", "comment" })
+      text_len = text_len + 1
+    end
+  end
+  return { line }
 end
 
 return M

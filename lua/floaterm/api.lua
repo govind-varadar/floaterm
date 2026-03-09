@@ -10,7 +10,7 @@ M.edit_name = function()
     vim.ui.input({ prompt = "   Enter name: " }, function(input)
       state.terminals[row].name = input
       vim.api.nvim_echo({}, false, {})
-      volt_redraw(state.sidebuf, "bufs")
+      --volt_redraw(state.sidebuf, "bufs")
     end)
   end
 end
@@ -39,6 +39,7 @@ M.switch_wins = function()
   local curwin = vim.api.nvim_get_current_win()
 
   local newwin = curwin == state.win and "sidewin" or "win"
+  newwin = "win"
   vim.api.nvim_set_current_win(state[newwin])
 end
 
@@ -87,13 +88,13 @@ M.delete_term = function(buf)
 
     utils.switch_buf(state.terminals[newbuf_i].buf)
 
-    local total_lines = vim.api.nvim_buf_get_lines(state.sidebuf, 0, -1, false)
+    --local total_lines = vim.api.nvim_buf_get_lines(state.sidebuf, 0, -1, false)
 
-    vim.api.nvim_set_option_value("modifiable", true, { buf = state.sidebuf })
-    require("volt").set_empty_lines(state.sidebuf, #total_lines, 20)
-    vim.api.nvim_set_option_value("modifiable", true, { buf = state.sidebuf })
+    --vim.api.nvim_set_option_value("modifiable", true, { buf = state.sidebuf })
+    --require("volt").set_empty_lines(state.sidebuf, #total_lines, 20)
+    --vim.api.nvim_set_option_value("modifiable", true, { buf = state.sidebuf })
 
-    volt_redraw(state.sidebuf, "all")
+    --volt_redraw(state.sidebuf, "all")
   end
 end
 

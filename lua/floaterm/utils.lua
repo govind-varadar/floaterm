@@ -28,7 +28,7 @@ end
 M.add_keymap = function(key, buf)
   map("n", tostring(key), function()
     M.switch_buf(buf)
-  end, { buffer = state.sidebuf })
+  end, { buffer = state.barbuf })
 end
 
 M.gen_term_bufs = function()
@@ -50,7 +50,7 @@ end
 M.switch_buf = function(buf)
   state.buf = buf
 
-  volt_redraw(state.sidebuf, "bufs")
+--  volt_redraw(state.sidebuf, "bufs")
   volt_redraw(state.barbuf, "bar")
 
   if not api.nvim_win_is_valid(state.win) then
@@ -83,7 +83,8 @@ M.switch_buf = function(buf)
     end, { buffer = state.buf })
 
     require("volt").mappings {
-      bufs = { state.buf, state.sidebuf, state.barbuf },
+      --bufs = { state.buf, state.sidebuf, state.barbuf },
+      bufs = { state.buf, state.barbuf },
       after_close = function()
         M.close_timers()
         state.volt_set = false
